@@ -650,7 +650,7 @@
           <p>
             A progressive visual odometry and SLAM pipeline evaluated on KITTI sequence 00 — from monocular VO with ORB feature tracking, to stereo VO with PnP-based pose estimation, to full pose graph optimization with GTSAM loop closure.
           </p>
-          <img src="SLAMOUTPUT.png" alt="SLAM trajectory output" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;">
+          <img src="SLAMOUTPUT1.png" alt="SLAM trajectory output" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;">
           <ul>
             <li>Built a monocular visual odometry pipeline using 5000 ORB features with KNN matching and Lowe's ratio test, estimating camera pose via Essential matrix decomposition across 4541 frames of KITTI sequence 00, achieving an Absolute Trajectory Error of 82.09 m RMSE</li>
             <li>Developed a stereo VO system that replaces the Essential matrix approach with sparse left-right ORB matching for per-feature depth triangulation (Z = f_x·b/d) and solvePnPRansac for 3D-to-2D pose estimation, reducing ATE from 82 m to 40.6 m with RPE of 0.38 m</li>
