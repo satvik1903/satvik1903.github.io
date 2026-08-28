@@ -573,7 +573,7 @@
           <div class="project-header">
             <div>
               <h3>Ro-Brew-To: Autonomous Coffee Making Robot</h3>
-              <span class="project-date">Expected July 2026</span>
+              <span class="project-date">April 2026 - July 2026</span>
             </div>
             <div class="project-tags">
               <span class="tag">ROS 2 Jazzy</span>
@@ -647,6 +647,37 @@
               <span class="tag">Safety-Critical Control</span>
             </div>
           </div>
+                  <div class="project">
+          <div class="project-header">
+            <div>
+              <h3>Efficient Sequence Modeling for Robot Motion Prediction</h3>
+              <span class="project-date">January 2026 – April 2026</span>
+            </div>
+            <div class="project-tags">
+              <span class="tag">PyTorch</span>
+              <span class="tag">CUDA</span>
+              <span class="tag green">Linear Transformer</span>
+              <span class="tag">Physics-Informed ML</span>
+            </div>
+          </div>
+          <p>
+            A comparative study of four sequence models for robot trajectory prediction on the NCLT dataset, culminating in a novel physics-informed linear transformer that integrates unicycle kinematics into the prediction head, achieving 97% lower displacement error than baseline architectures.
+          </p>
+          <!-- Video placeholder -->
+          <div style="background:var(--bg-surface); border:2px dashed var(--border); border-radius:8px; padding:32px; text-align:center; margin-bottom:20px;">
+            <span style="color:var(--text-secondary); font-size:13px; font-family:'Space Mono',monospace;">Demo video coming soon</span>
+          </div>
+          <ul>
+            <li>Benchmarked four architectures: RNN (seq2seq LSTM), standard Transformer, Linear Transformer, and a novel Physics-Informed Linear Transformer on the NCLT dataset (147.4 km of real world Segway robot trajectories with IMU, LiDAR, and camera data collected over 15 months at the University of Michigan)</li>
+            <li>Designed a 4 stage preprocessing pipeline consisting of downsampling 100 Hz IMU odometry to 10 Hz, Z-score normalization across 6 state features (x, y, θ, v_x, v_y, ω), sliding window creation (20-step observation → 10-step prediction), and conversion to PyTorch tensors for GPU-accelerated training on Northeastern's Explorer HPC cluster</li>
+            <li>Implemented a physics informed prediction head that outputs velocity commands (v, ω) instead of raw positions, integrating them through a unicycle kinematic model (θ_{t+1} = θ_t + ω·dt, x_{t+1} = x_t + v·cos(θ)·dt) to guarantee that every predicted trajectory is physically feasible for a non holonomic robot</li>
+            <li>Replaced standard softmax attention (O(T²)) with linear attention using an ELU+1 feature map and associative reordering (φ(Q)·(φ(K)ᵀV)), reducing complexity to O(T) and enabling real-time inference on edge hardware</li>
+            <li>Achieved an Average Displacement Error of 0.085 m and Final Displacement Error of 0.156 m with the Physics Informed Linear Transformer, outperforming the LSTM baseline (ADE 3.55 m) by over 97% while maintaining comparable inference latency</li>
+          </ul>
+          <div style="display:flex; gap:24px; flex-wrap:wrap;">
+            <a href="https://github.com/satvik1903" target="_blank" class="project-link">View on GitHub →</a>
+          </div>
+        </div>
           <p>
             Safety guaranteed multi robot navigation in cluttered warehouse environments using Control Barrier Functions enforcing real time collision avoidance as a hard constraint while minimally deviating from the nominal controller's intent. In the video below two robots reach there respective goals while they pass through a common path and the CBF kicks in for them to not collide.
           </p>
