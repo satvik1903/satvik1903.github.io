@@ -4,298 +4,272 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Satvik Tajane — Robotics Engineer</title>
-  <meta name="description" content="Robotics engineer specializing in perception, planning, and manipulation. ROS 2 · Gazebo · MoveIt 2.">
+  <meta name="description" content="Robotics engineer specializing in perception, planning, and manipulation. ROS2 · Gazebo · MoveIt 2.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg-deep: #080c14;
-      --bg-surface: #0f1520;
-      --bg-card: #141c2b;
-      --border: #1e2a3d;
-      --text-primary: #e2e8f0;
-      --text-secondary: #8294b0;
-      --accent: #4fc3f7;
-      --accent-dim: rgba(79,195,247,0.12);
-      --green: #66bb6a;
-      --green-dim: rgba(102,187,106,0.12);
+      --bg: #ffffff;
+      --bg-alt: #f7f8fa;
+      --text: #111111;
+      --text-secondary: #555555;
+      --accent: #0046B8;
+      --border: #e0e0e0;
+      --tag-bg: #eef2ff;
+      --tag-text: #3b5998;
+      --green-bg: #ecfdf5;
+      --green-text: #166534;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg-deep);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── Blueprint grid ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      opacity: 0.18;
-      pointer-events: none;
-      z-index: 0;
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* ── Navigation ── */
+    /* ── Nav ── */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(8,12,20,0.88);
-      backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     nav .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
+      height: 52px;
     }
     nav .logo {
-      font-family: 'Space Mono', monospace;
+      font-weight: 700;
       font-size: 15px;
-      color: var(--accent);
-      letter-spacing: 0.5px;
+      color: var(--text);
+      text-decoration: none;
     }
-    nav .nav-links { display: flex; gap: 0; }
+    nav .nav-links {
+      display: flex;
+      gap: 24px;
+    }
     nav .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 18px 16px;
-      letter-spacing: 0.3px;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-      cursor: pointer;
-    }
-    nav .nav-links a:hover { color: var(--text-primary); }
-    nav .nav-links a.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* ── Tab panels ── */
-    .tab-panel {
-      display: none;
-      padding-top: 80px;
-      min-height: 100vh;
-    }
-    .tab-panel.active { display: block; }
-
-    /* ── Shared section styles ── */
-    .section-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Space Mono', monospace;
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 40px;
-    }
-
-    /* ── About: Hero ── */
-    .hero {
-      padding: 80px 0 60px;
-    }
-    .hero-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      color: var(--green);
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hero-label::before {
-      content: '';
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(102,187,106,0.5); }
-      50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(102,187,106,0); }
-    }
-    .hero h1 {
-      font-family: 'Space Mono', monospace;
-      font-size: clamp(32px, 5.5vw, 52px);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 28px;
-    }
-    .hero h1 .accent { color: var(--accent); }
-
-    .about-text {
-      max-width: 680px;
-    }
-    .about-text p {
-      color: var(--text-secondary);
-      font-size: 16px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-    .about-text p.highlight {
-      color: var(--text-primary);
-      font-size: 17px;
-      font-weight: 400;
-      border-left: 3px solid var(--accent);
-      padding-left: 20px;
-      margin: 32px 0;
-    }
-
-    .hero-contact {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .hero-contact a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 6px;
-      transition: all 0.25s;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg-deep);
-    }
-    .btn-primary:hover { box-shadow: 0 0 20px rgba(79,195,247,0.35); }
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      background: transparent;
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── Education cards ── */
-    .edu-section { padding: 40px 0 80px; }
-    .edu-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 32px 36px;
-      margin-bottom: 20px;
-      transition: border-color 0.25s;
-    }
-    .edu-card:hover { border-color: var(--accent); }
-    .edu-card:last-child { margin-bottom: 0; }
-    .edu-card h3 {
-      font-family: 'Space Mono', monospace;
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-    .edu-card .school {
-      color: var(--accent);
-      font-size: 15px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .edu-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 4px;
-    }
-    .edu-card .period {
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-family: 'Space Mono', monospace;
-    }
-    .edu-card .gpa {
-      color: var(--green);
-      font-size: 13px;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-    }
-    .edu-card .focus {
-      margin-top: 14px;
-      color: var(--text-secondary);
       font-size: 14px;
-      line-height: 1.6;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav .nav-links a:hover { color: var(--accent); }
+
+    /* ── Sections ── */
+    section {
+      padding: 80px 0;
+    }
+    section.alt {
+      background: var(--bg-alt);
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .section-heading {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 36px;
+      line-height: 1.2;
     }
 
-    /* ── Projects ── */
-    .projects-section { padding: 40px 0 80px; }
-    .project {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 36px;
-      margin-bottom: 24px;
-      transition: border-color 0.25s;
-    }
-    .project:hover { border-color: var(--accent); }
-    .project-header {
+    /* ── Hero ── */
+    .hero {
+      padding: 130px 0 80px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 40px;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-status {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--green-text);
+      background: var(--green-bg);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 540px;
       margin-bottom: 16px;
     }
+    .hero-quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin: 24px 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .btn-fill {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-fill:hover { background: #003a9e; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-photo img {
+      width: 200px;
+      height: 280px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Education ── */
+    .edu-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-item h3 { font-size: 18px; font-weight: 600; margin-bottom: 2px; }
+    .edu-item .degree { color: var(--accent); font-size: 15px; font-weight: 500; }
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .edu-meta .gpa {
+      color: var(--green-text);
+      font-weight: 600;
+    }
+    .edu-item .courses {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .edu-item .spec {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ── Projects ── */
+    .project {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project:last-child { border-bottom: none; }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .project h3 {
-      font-family: 'Space Mono', monospace;
       font-size: 20px;
       font-weight: 700;
+      line-height: 1.3;
+    }
+    .project-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-top: 4px;
     }
     .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+      margin-bottom: 16px;
     }
     .tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
       border-radius: 4px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      letter-spacing: 0.3px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
     }
-    .tag.green { background: var(--green-dim); color: var(--green); }
-    .project p {
+    .tag.green {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .project-desc {
       color: var(--text-secondary);
       font-size: 15px;
       line-height: 1.7;
       margin-bottom: 16px;
+    }
+    .project video, .project img.project-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .project .placeholder-media {
+      background: var(--bg-alt);
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+      font-size: 13px;
     }
     .project ul {
       list-style: none;
@@ -304,506 +278,468 @@
     .project ul li {
       color: var(--text-secondary);
       font-size: 14px;
-      padding: 6px 0;
-      padding-left: 20px;
+      padding: 5px 0 5px 18px;
       position: relative;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .project ul li::before {
-      content: '▹';
+      content: '';
       position: absolute;
       left: 0;
-      color: var(--accent);
+      top: 13px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .project-footer {
       margin-top: 16px;
-      font-family: 'Space Mono', monospace;
-      font-size: 13px;
+    }
+    .project-footer a {
+      font-size: 14px;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
-      transition: gap 0.2s;
     }
-    .project-link:hover { gap: 10px; }
-    .project-date {
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .project-footer a:hover { text-decoration: underline; }
 
     /* ── CV ── */
-    .cv-section { padding: 40px 0 80px; }
-    .cv-wrapper {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
+    .cv-card {
+      background: var(--bg-alt);
       border: 1px solid var(--border);
-      height: 80vh;
-      position: relative;
-    }
-    .cv-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    .cv-download {
-      margin-top: 20px;
+      border-radius: 10px;
+      padding: 48px 40px;
       text-align: center;
     }
-    .cv-download a {
+    .cv-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .cv-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 400px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .cv-card a {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 12px 28px;
       font-size: 14px;
-      font-weight: 500;
-      color: var(--bg-deep);
+      font-weight: 600;
+      color: #fff;
       background: var(--accent);
       text-decoration: none;
       border-radius: 6px;
-      transition: box-shadow 0.25s;
+      transition: background 0.2s;
     }
-    .cv-download a:hover { box-shadow: 0 0 24px rgba(79,195,247,0.35); }
+    .cv-card a:hover { background: #003a9e; }
 
     /* ── Repository ── */
-    .repo-section { padding: 40px 0 80px; }
-    .repo-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 40px;
-      text-align: center;
-    }
-    .repo-card .gh-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 24px;
-      background: var(--accent-dim);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .repo-card .gh-icon svg { fill: var(--accent); }
-    .repo-card h3 {
-      font-family: 'Space Mono', monospace;
-      font-size: 20px;
-      margin-bottom: 12px;
-    }
-    .repo-card p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 480px;
-      margin: 0 auto 28px;
-      line-height: 1.7;
-    }
-    .repo-card a.repo-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--bg-deep);
-      background: var(--accent);
-      text-decoration: none;
-      border-radius: 6px;
-      transition: box-shadow 0.25s;
-    }
-    .repo-card a.repo-btn:hover { box-shadow: 0 0 24px rgba(79,195,247,0.35); }
-
-    .repo-list {
+    .repo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px;
-      margin-top: 32px;
+      margin-top: 24px;
     }
     .repo-item {
-      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 24px;
-      text-align: left;
-      transition: border-color 0.25s;
+      padding: 20px;
+      transition: border-color 0.2s;
     }
     .repo-item:hover { border-color: var(--accent); }
     .repo-item h4 {
-      font-family: 'Space Mono', monospace;
-      font-size: 14px;
-      color: var(--accent);
-      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
     .repo-item p {
       font-size: 13px;
       color: var(--text-secondary);
       line-height: 1.5;
-      margin: 0;
+      margin-bottom: 10px;
     }
     .repo-item a {
-      display: inline-block;
-      margin-top: 12px;
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
     }
     .repo-item a:hover { text-decoration: underline; }
+    .repo-profile {
+      margin-bottom: 24px;
+    }
+    .repo-profile a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
 
     /* ── Footer ── */
     footer {
-      text-align: center;
-      padding: 32px 0;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .footer-links a {
+      font-size: 14px;
       color: var(--text-secondary);
-      font-family: 'Space Mono', monospace;
-      position: relative;
-      z-index: 1;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
     /* ── Responsive ── */
     @media (max-width: 600px) {
-      .hero { padding: 60px 0 40px; }
-      .project { padding: 24px; }
-      .edu-card { padding: 24px; }
-      nav .nav-links a { padding: 18px 10px; font-size: 12px; }
-      .repo-list { grid-template-columns: 1fr; }
-      .cv-wrapper { height: 70vh; }
+      .hero { padding: 100px 0 60px; }
+      section { padding: 60px 0; }
+      .project { padding: 36px 0; }
+      nav .nav-links { gap: 14px; }
+      nav .nav-links a { font-size: 13px; }
+      .repo-grid { grid-template-columns: 1fr; }
+      .hero-photo img { width: 160px; height: 220px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav>
     <div class="container">
-      <div class="logo">ST://portfolio</div>
+      <a href="#" class="logo">Satvik Tajane</a>
       <div class="nav-links">
-        <a data-tab="about" class="active">About</a>
-        <a data-tab="projects">Projects</a>
-        <a data-tab="cv">CV</a>
-        <a data-tab="repository">Repository</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#github">GitHub</a>
       </div>
     </div>
   </nav>
 
-  <!-- ═══════════════════ ABOUT TAB ═══════════════════ -->
-  <div id="about" class="tab-panel active">
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about">
     <div class="container">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-status">Open to internships Jan–Aug 2027</div>
+          <h1>Satvik Tajane<br><span>Robotics Engineer</span></h1>
 
-      <section class="hero" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:40px;">
-        <div style="flex:1; min-width:280px;">
-          <div class="hero-label">Open to internship opportunities from January 2027 to August 2027</div>
-          <h1>Satvik Tajane<br><span class="accent">Robotics Engineer</span></h1>
-
-          <div class="about-text">
-            <p>
-              Hi, I'm Satvik Tajane. A Master's student in Electrical and Computer Engineering at Northeastern University, specializing in Hardware and Software for Machine Intelligence. My work centers on robotics perception, planning, and control, with particular interest in robotic manipulation and Unmanned Autonomous Vehicles (UAVs). I completed my undergraduate degree in Electrical and Computer Engineering at MIT World Peace University, Pune.
-            </p>
-
-            <p class="highlight">
-              My interest lies in teaching robots how to transform raw sensory information into meaningful understanding and making purposeful actions.
-            </p>
-
-            <p>
-              I first encountered robotics as an optional subject during my undergraduate studies at MIT WPU, and it was a turning point. That initial exposure fascinated me deeply, and from that moment on, I've been building my career around it. Robotics isn't just my profession it's my way of making the world an easier place to live.
-            </p>
-          </div>
-
-          <div class="hero-contact">
-            <a href="mailto:tajane.s@northeastern.edu" class="btn-primary">Get in touch →</a>
-            <a href="https://github.com/satvik1903" target="_blank" class="btn-outline">GitHub</a>
-            <a href="https://www.linkedin.com/in/satvik-tajane19" target="_blank" class="btn-outline">LinkedIn</a>
-          </div>
-        </div>
-
-        <!-- Profile Photo -->
-        <div style="flex-shrink:0; margin-top:60px;">
-          <img src="Linkedinphoto.png" alt="Satvik Tajane" style="width:220px; height:320px; border-radius:12px; object-fit:cover; border:1px solid var(--border);">
-        </div>
-      </section>
-
-      <!-- Education -->
-      <section class="edu-section">
-        <div class="section-label">Education</div>
-        <h2 class="section-title">Academic Background</h2>
-
-        <div class="edu-card">
-          <h3>Northeastern University</h3>
-          <div class="school">Master of Science — Electrical and Computer Engineering</div>
-          <div class="edu-meta">
-            <span class="period">Boston, MA · Expected June 2027</span>
-          </div>
-          <div class="school" style="font-size:13px; margin-top:4px; color:var(--text-secondary); font-weight:400;">Specialization: Hardware and Software for Machine Intelligence</div>
-          <p class="focus">
-            Relevant coursework: Mobile Robotics, Robot Sensing and Navigation, Machine Learning and Pattern Recognition.
+          <p class="hero-desc">
+            Hi, I'm Satvik Tajane. A Master's student in Electrical and Computer Engineering at Northeastern University, specializing in Hardware and Software for Machine Intelligence. My work centers on robotics perception, planning, and control, with particular interest in robotic manipulation and Unmanned Autonomous Vehicles (UAVs). I completed my undergraduate degree in Electrical and Computer Engineering at MIT World Peace University, Pune.
           </p>
-        </div>
 
-        <div class="edu-card">
-          <h3>MIT World Peace University</h3>
-          <div class="school">Bachelor of Technology in Electrical and Computer Engineering</div>
-          <div class="edu-meta">
-            <span class="period">Pune, India · July 2021 – June 2025</span>
-            <span class="gpa">CGPA: 8.4 / 10</span>
-          </div>
-          <p class="focus">
-            Relevant coursework: Robotics, Artificial Intelligence and Machine Learning, Control Systems, Data Structures and Algorithms.
+          <p class="hero-quote">
+            My interest lies in teaching robots how to transform raw sensory information into meaningful understanding and making purposeful actions.
           </p>
-        </div>
-      </section>
 
+          <p class="hero-desc">
+            I first encountered robotics as an optional subject during my undergraduate studies at MIT WPU, and it was a turning point. That initial exposure fascinated me deeply, and from that moment on, I've been building my career around it. Robotics isn't just my profession — it's my way of making the world an easier place to live.
+          </p>
+
+          <div class="hero-links">
+            <a href="mailto:tajane.s@northeastern.edu" class="btn-fill">Get in touch</a>
+            <a href="https://github.com/satvik1903" target="_blank" class="btn-ghost">GitHub</a>
+            <a href="https://www.linkedin.com/in/satvik-tajane19" target="_blank" class="btn-ghost">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="Linkedinphoto.png" alt="Satvik Tajane">
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════════════ PROJECTS TAB ═══════════════════ -->
-  <div id="projects" class="tab-panel">
+  <!-- ══════════ EDUCATION ══════════ -->
+  <section id="education" class="alt">
     <div class="container">
-      <section class="projects-section">
-        <div class="section-label">Projects</div>
-        <h2 class="section-title">Selected Work</h2>
+      <div class="section-label">Education</div>
+      <h2 class="section-heading">Academic Background</h2>
 
-        <div class="project">
-          <div class="project-header">
-            <div>
-              <h3>Ro-Brew-To: Autonomous Coffee Making Robot</h3>
-              <span class="project-date">April 2026 - July 2026</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">ROS 2 Jazzy</span>
-              <span class="tag">Gazebo Harmonic</span>
-              <span class="tag green">MoveIt 2</span>
-              <span class="tag">OpenCV</span>
-            </div>
-          </div>
-          <p>
-            A full perception to action pipeline for a UR3e 6-DOF manipulator with Robotiq 2F-85 gripper. The robot detects objects via vision, estimates their 6D pose, plans collision free trajectories using both RRTconnect and computeCartesianPath and executes a complete coffee brewing sequence autonomously in simulation.
-          </p>
-          <!-- Video placeholder -->
-          <video controls style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;" preload="metadata">
-            <source src="Robrewto final-1.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <ul>
-            <li>Built a marker based 6D pose estimation pipeline using OpenCV ArUco detection, computing object position and orientation by projecting pixel coordinates to world frame through camera intrinsics and TF2 transform chains</li>
-            <li>Designed a custom Gazebo Harmonic simulation environment with an overhead RGBD camera sensor (800×600, 80° FOV), articulated coffee machine model, and calibrated sensor plugins for realistic perception input</li>
-            <li>Developed collision aware motion planning using MoveIt 2 with OMPL, including Cartesian arc trajectories for lever actuation and constrained planning for precise pod insertion into the machine</li>
-            <li>Architected the full ROS 2 node graph connecting perception (camera → detection → pose estimation) to planning (MoveIt 2) to execution (ros2_control → Gazebo physics), targeting closed loop autonomy from raw image to brew completion</li>
-            <li>Resolved critical integration issues including a camera sensor race condition under llvmpipe software rendering, gripper controller action name mismatches, and SRDF self collision false positives</li>
-          </ul>
-          <div style="display:flex; gap:24px; flex-wrap:wrap;">
-            <a href="https://github.com/satvik1903/Robrewto" target="_blank" class="project-link">View on GitHub →</a>
-          </div>
+      <div class="edu-item">
+        <h3>Northeastern University</h3>
+        <div class="degree">Master of Science — Electrical and Computer Engineering</div>
+        <div class="edu-meta">
+          <span>Boston, MA</span>
+          <span>Expected June 2027</span>
         </div>
+        <div class="spec">Specialization: Hardware and Software for Machine Intelligence</div>
+        <div class="courses">Relevant coursework: Mobile Robotics, Robot Sensing and Navigation, Machine Learning and Pattern Recognition.</div>
+      </div>
 
-        <div class="project">
-          <div class="project-header">
-            <div>
-              <h3>DA-PF: Degradation-Aware Particle Filter for Robot Localization</h3>
-              <span class="project-date">January 2026 – April 2026</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">ROS 2 Jazzy</span>
-              <span class="tag">Gazebo Harmonic</span>
-              <span class="tag green">Particle Filter</span>
-              <span class="tag">Sensor Fusion</span>
-            </div>
-          </div>
-          <p>
-            A multi sensor particle filter that continuously estimates per sensor reliability and dynamically scales each modality's contribution to the likelihood function, enabling robust localization under progressive sensor degradation where standard approaches like Nav2 AMCL fail. In the video below the first terminal displays the confidence monitor of camera and ultrasonic.
-          </p>
-          <!-- DAPF Demo Video -->
-          <video controls style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;" preload="metadata">
-            <source src="dapfvideo.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <ul>
-            <li>Designed a confidence scaled likelihood update (w<sub>i</sub> = L<sub>cam</sub><sup>α<sub>cam</sub></sup> × L<sub>ult</sub><sup>α<sub>ult</sub></sup>, α ∈ [0, 1]) that continuously modulates each sensor's contribution to particle weights, replacing hard threshold switching with smooth graceful degradation</li>
-            <li>Fused three perception modalities, monocular RGB camera (ArUco 6D landmark detection, 800×600, 15 Hz), HC-SR04 ultrasonic (0.02–4.0 m range, 10 Hz), and IMU (100 Hz) through a dedicated Confidence Monitor Node publishing real time per sensor reliability estimates</li>
-            <li>Implemented runtime sensor degradation gazebo simulation Gaussian blur with contrast attenuation on camera frames to model fog induced visibility loss, and Gaussian noise injection with stochastic max range dropout on ultrasonic readings to simulate acoustic interference across 4 experimental conditions</li>
-            <li>Built a 20 m × 15 m Gazebo Harmonic warehouse with 16 ArUco fiducial markers and independently degraded LiDAR scans for the Nav2 AMCL baseline, ensuring controlled and fair evaluation</li>
-            <li>Achieved 1 m improvement in Absolute Trajectory Error (ATE RMSE) over Nav2 AMCL under simultaneous multi sensor failure, with open source evaluation scripts for full reproducibility</li>
-          </ul>
-          <div style="display:flex; gap:24px; flex-wrap:wrap;">
-            <a href="https://github.com/satvik1903/DAPF-with-camera-and-ultrasonic" target="_blank" class="project-link">View on GitHub →</a>
-          </div>
+      <div class="edu-item">
+        <h3>MIT World Peace University</h3>
+        <div class="degree">Bachelor of Technology — Electrical and Computer Engineering</div>
+        <div class="edu-meta">
+          <span>Pune, India</span>
+          <span>July 2021 – June 2025</span>
+          <span class="gpa">CGPA: 8.4 / 10</span>
         </div>
+        <div class="courses">Relevant coursework: Robotics, Artificial Intelligence and Machine Learning, Control Systems, Data Structures and Algorithms.</div>
+      </div>
+    </div>
+  </section>
 
-                <div class="project">
-          <div class="project-header">
-            <div>
-              <h3>Visual Odometry and SLAM on KITTI</h3>
-            </div>
-            <div class="project-tags">
-              <span class="tag">OpenCV</span>
-              <span class="tag">GTSAM</span>
-              <span class="tag green">SLAM</span>
-              <span class="tag">Python</span>
-            </div>
-          </div>
-          <p>
-            A progressive visual odometry and SLAM pipeline evaluated on KITTI sequence 00 — from monocular VO with ORB feature tracking, to stereo VO with PnP-based pose estimation, to full pose graph optimization with GTSAM loop closure.
-          </p>
-          <img src="SLAMOUTPUT1.png" alt="SLAM trajectory output" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;">
-          <ul>
-            <li>Built a monocular visual odometry pipeline using 5000 ORB features with KNN matching and Lowe's ratio test, estimating camera pose via Essential matrix decomposition across 4541 frames of KITTI sequence 00, achieving an Absolute Trajectory Error of 82.09 m RMSE</li>
-            <li>Developed a stereo VO system that replaces the Essential matrix approach with sparse left-right ORB matching for per-feature depth triangulation (Z = f_x·b/d) and solvePnPRansac for 3D-to-2D pose estimation, reducing ATE from 82 m to 40.6 m with RPE of 0.38 m</li>
-            <li>Implemented PnP inlier refinement by re solving with solvePnP(useExtrinsicGuess=True) on RANSAC inliers, and guarded KNN matching with a length check to handle sparse descriptor scenes without crashing</li>
-            <li>Built a full stereo SLAM system by adding GTSAM pose graph optimization with keyframe selection and loop closure constraints on top of the stereo VO pipeline, reducing ATE from 40.6 m to 3.3 m, a 96% improvement over monocular VO and 92% over stereo VO alone</li>
-          </ul>
-          <div style="display:flex; gap:24px; flex-wrap:wrap;">
-            <a href="https://github.com/satvik1903/Monocular_visual_Odometry" target="_blank" class="project-link">View on GitHub →</a>
+  <!-- ══════════ PROJECTS ══════════ -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">Projects</div>
+      <h2 class="section-heading">Selected Work</h2>
+
+      <!-- RoBrewto -->
+      <div class="project">
+        <div class="project-top">
+          <div>
+            <h3>Ro-Brew-To: Autonomous Coffee Making Robot</h3>
+            <span class="project-date">Expected July 2026</span>
           </div>
         </div>
-        
-                  <div class="project">
-          <div class="project-header">
-            <div>
-              <h3>Efficient Sequence Modeling for Robot Motion Prediction</h3>
-              <span class="project-date">January 2026 – April 2026</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">PyTorch</span>
-              <span class="tag">CUDA</span>
-              <span class="tag green">Linear Transformer</span>
-              <span class="tag">Physics-Informed ML</span>
-            </div>
-          </div>
-          <p>
-            A comparative study of four sequence models for robot trajectory prediction on the NCLT dataset, culminating in a novel physics-informed linear transformer that integrates unicycle kinematics into the prediction head, achieving 97% lower displacement error than baseline architectures.
-          </p>
-          
-          <div style="background:var(--bg-surface); border:2px dashed var(--border); border-radius:8px; padding:32px; text-align:center; margin-bottom:20px;">
-            <span style="color:var(--text-secondary); font-size:13px; font-family:'Space Mono',monospace;">Demo video coming soon</span>
-          </div>
-          <ul>
-            <li>Benchmarked four architectures: RNN (seq2seq LSTM), standard Transformer, Linear Transformer, and a novel Physics-Informed Linear Transformer on the NCLT dataset (147.4 km of real world Segway robot trajectories with IMU, LiDAR, and camera data collected over 15 months at the University of Michigan)</li>
-            <li>Designed a 4 stage preprocessing pipeline consisting of downsampling 100 Hz IMU odometry to 10 Hz, Z-score normalization across 6 state features (x, y, θ, v_x, v_y, ω), sliding window creation (20-step observation → 10-step prediction), and conversion to PyTorch tensors for GPU-accelerated training on Northeastern's Explorer HPC cluster</li>
-            <li>Implemented a physics informed prediction head that outputs velocity commands (v, ω) instead of raw positions, integrating them through a unicycle kinematic model (θ_{t+1} = θ_t + ω·dt, x_{t+1} = x_t + v·cos(θ)·dt) to guarantee that every predicted trajectory is physically feasible for a non holonomic robot</li>
-            <li>Replaced standard softmax attention (O(T²)) with linear attention using an ELU+1 feature map and associative reordering (φ(Q)·(φ(K)ᵀV)), reducing complexity to O(T) and enabling real-time inference on edge hardware</li>
-            <li>Achieved an Average Displacement Error of 0.085 m and Final Displacement Error of 0.156 m with the Physics Informed Linear Transformer, outperforming the LSTM baseline (ADE 3.55 m) by over 97% while maintaining comparable inference latency</li>
-          </ul>
-          <div style="display:flex; gap:24px; flex-wrap:wrap;">
-            <a href="https://github.com/satvik1903" target="_blank" class="project-link">View on GitHub →</a>
-          </div>
+        <div class="project-tags">
+          <span class="tag">ROS2 Jazzy</span>
+          <span class="tag">Gazebo Harmonic</span>
+          <span class="tag green">MoveIt 2</span>
+          <span class="tag">OpenCV</span>
         </div>
-        <div class="project">
-          <div class="project-header">
-            <div>
-              <h3>Control Barrier Function for Safe Robot Navigation</h3>
-              <span class="project-date">September 2025 – December 2025</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Gazebo</span>
-              <span class="tag">CBF</span>
-              <span class="tag green">Multi-Robot</span>
-              <span class="tag">Safety-Critical Control</span>
-            </div>
-          </div>
-          <p>
-            Safety guaranteed multi robot navigation in cluttered warehouse environments using Control Barrier Functions enforcing real time collision avoidance as a hard constraint while minimally deviating from the nominal controller's intent. In the video below two robots reach there respective goals while they pass through a common path and the CBF kicks in for them to not collide.
-          </p>
-          <!-- Video placeholder -->
-        <video controls style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:20px;" preload="metadata">
-          <source src="cbf_gazebo_simulation.mp4" type="video/mp4">
-          Your browser does not support the video tag.
+        <p class="project-desc">
+          A full perception to action pipeline for a UR3e 6-DOF manipulator with Robotiq 2F-85 gripper. The robot detects objects via vision, estimates their 6D pose, plans collision free trajectories using both RRTconnect and computeCartesianPath and executes a complete coffee brewing sequence autonomously in simulation.
+        </p>
+        <video controls preload="metadata">
+          <source src="robrewto_demo.mp4" type="video/mp4">
         </video>
-          <ul>
-            <li>Formulated CBF based safety constraints as a quadratic program (QP) that filters nominal velocity commands in real time, computing the minimum deviation safe control input at each timestep while guaranteeing forward invariance of the safe set</li>
-            <li>Integrated LiDAR based obstacle detection to construct CBF barrier functions from real time range measurements, creating distance dependent safety boundaries around static obstacles and dynamic agents</li>
-            <li>Validated the approach across multi robot simulation scenarios in warehouse layout simulation in gazebo with  intersecting paths, demonstrating zero collision performance with minimal trajectory deviation from nominal paths</li>
-          </ul>
-          <div style="display:flex; gap:24px; flex-wrap:wrap;">
-            <a href="https://github.com/satvik1903" target="_blank" class="project-link">View on GitHub →</a>
+        <ul>
+          <li>Built a marker based 6D pose estimation pipeline using OpenCV ArUco detection, computing object position and orientation by projecting pixel coordinates to world frame through camera intrinsics and TF2 transform chains</li>
+          <li>Designed a custom Gazebo Harmonic simulation environment with an overhead RGBD camera sensor (800×600, 80° FOV), articulated coffee machine model, and calibrated sensor plugins for realistic perception input</li>
+          <li>Developed collision aware motion planning using MoveIt 2 with OMPL, including Cartesian arc trajectories for lever actuation and constrained planning for precise pod insertion into the machine</li>
+          <li>Architected the full ROS2 node graph connecting perception (camera → detection → pose estimation) to planning (MoveIt 2) to execution (ros2_control → Gazebo physics), targeting closed loop autonomy from raw image to brew completion</li>
+          <li>Resolved critical integration issues including a camera sensor race condition under llvmpipe software rendering, gripper controller action name mismatches, and SRDF self collision false positives</li>
+        </ul>
+        <div class="project-footer">
+          <a href="https://github.com/satvik1903/Robrewto" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- DAPF -->
+      <div class="project">
+        <div class="project-top">
+          <div>
+            <h3>DA-PF: Degradation-Aware Particle Filter for Robot Localization</h3>
+            <span class="project-date">January 2026 – April 2026</span>
           </div>
         </div>
+        <div class="project-tags">
+          <span class="tag">ROS2 Jazzy</span>
+          <span class="tag">Gazebo Harmonic</span>
+          <span class="tag green">Particle Filter</span>
+          <span class="tag">Sensor Fusion</span>
+        </div>
+        <p class="project-desc">
+          A multi sensor particle filter that continuously estimates per sensor reliability and dynamically scales each modality's contribution to the likelihood function, enabling robust localization under progressive sensor degradation where standard approaches like Nav2 AMCL fail. In the video below the first terminal displays the confidence monitor of camera and ultrasonic.
+        </p>
+        <video controls preload="metadata">
+          <source src="dapfvideo.mp4" type="video/mp4">
+        </video>
+        <ul>
+          <li>Designed a confidence scaled likelihood update (w<sub>i</sub> = L<sub>cam</sub><sup>α<sub>cam</sub></sup> × L<sub>ult</sub><sup>α<sub>ult</sub></sup>, α ∈ [0, 1]) that continuously modulates each sensor's contribution to particle weights, replacing hard threshold switching with smooth graceful degradation</li>
+          <li>Fused three perception modalities, monocular RGB camera (ArUco 6D landmark detection, 800×600, 15 Hz), HC-SR04 ultrasonic (0.02–4.0 m range, 10 Hz), and IMU (100 Hz) through a dedicated Confidence Monitor Node publishing real time per sensor reliability estimates</li>
+          <li>Implemented runtime sensor degradation gazebo simulation Gaussian blur with contrast attenuation on camera frames to model fog induced visibility loss, and Gaussian noise injection with stochastic max range dropout on ultrasonic readings to simulate acoustic interference across 4 experimental conditions</li>
+          <li>Built a 20 m × 15 m Gazebo Harmonic warehouse with 16 ArUco fiducial markers and independently degraded LiDAR scans for the Nav2 AMCL baseline, ensuring controlled and fair evaluation</li>
+          <li>Achieved 1 m improvement in Absolute Trajectory Error (ATE RMSE) over Nav2 AMCL under simultaneous multi sensor failure, with open source evaluation scripts for full reproducibility</li>
+        </ul>
+        <div class="project-footer">
+          <a href="https://github.com/satvik1903/DAPF-with-camera-and-ultrasonic" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
 
-      </section>
+      <!-- CBF -->
+      <div class="project">
+        <div class="project-top">
+          <div>
+            <h3>Control Barrier Function for Safe Robot Navigation</h3>
+            <span class="project-date">September 2025 – December 2025</span>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Gazebo</span>
+          <span class="tag">CBF</span>
+          <span class="tag green">Multi-Robot</span>
+          <span class="tag">Safety-Critical Control</span>
+        </div>
+        <p class="project-desc">
+          Safety guaranteed multi robot navigation in cluttered warehouse environments using Control Barrier Functions enforcing real time collision avoidance as a hard constraint while minimally deviating from the nominal controller's intent. In the video below two robots reach there respective goals while they pass through a common path and the CBF kicks in for them to not collide.
+        </p>
+        <video controls preload="metadata">
+          <source src="cbf_gazebo_simulation.mp4" type="video/mp4">
+        </video>
+        <ul>
+          <li>Formulated CBF based safety constraints as a quadratic program (QP) that filters nominal velocity commands in real time, computing the minimum deviation safe control input at each timestep while guaranteeing forward invariance of the safe set</li>
+          <li>Integrated LiDAR based obstacle detection to construct CBF barrier functions from real time range measurements, creating distance dependent safety boundaries around static obstacles and dynamic agents</li>
+          <li>Validated the approach across multi robot simulation scenarios in warehouse layout simulation in gazebo with intersecting paths, demonstrating zero collision performance with minimal trajectory deviation from nominal paths</li>
+        </ul>
+        <div class="project-footer">
+          <a href="https://github.com/satvik1903" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- Trajectory Prediction -->
+      <div class="project">
+        <div class="project-top">
+          <div>
+            <h3>Efficient Sequence Modeling for Robot Motion Prediction</h3>
+            <span class="project-date">January 2026 – April 2026</span>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">CUDA</span>
+          <span class="tag green">Linear Transformer</span>
+          <span class="tag">Physics-Informed ML</span>
+        </div>
+        <p class="project-desc">
+          A comparative study of four sequence models for robot trajectory prediction on the NCLT dataset, culminating in a novel physics-informed linear transformer that integrates unicycle kinematics into the prediction head, achieving 97% lower displacement error than baseline architectures.
+        </p>
+        <div class="placeholder-media">Demo video coming soon</div>
+        <ul>
+          <li>Benchmarked four architectures — RNN (seq2seq LSTM), standard Transformer, Linear Transformer, and a novel Physics-Informed Linear Transformer — on the NCLT dataset (147.4 km of real-world Segway robot trajectories with IMU, LiDAR, and camera data collected over 15 months at the University of Michigan)</li>
+          <li>Designed a 4-stage preprocessing pipeline consisting of downsampling 100 Hz IMU odometry to 10 Hz, Z-score normalization across 6 state features (x, y, θ, v_x, v_y, ω), sliding window creation (20-step observation → 10-step prediction), and conversion to PyTorch tensors for GPU-accelerated training on Northeastern's Explorer HPC cluster</li>
+          <li>Implemented a physics-informed prediction head that outputs velocity commands (v, ω) instead of raw positions, integrating them through a unicycle kinematic model (θ_{t+1} = θ_t + ω·dt, x_{t+1} = x_t + v·cos(θ)·dt) to guarantee that every predicted trajectory is physically feasible for a non-holonomic robot</li>
+          <li>Replaced standard softmax attention (O(T²)) with linear attention using an ELU+1 feature map and associative reordering (φ(Q)·(φ(K)ᵀV)), reducing complexity to O(T) and enabling real-time inference on edge hardware</li>
+          <li>Achieved an Average Displacement Error of 0.085 m and Final Displacement Error of 0.156 m with the Physics-Informed Linear Transformer, outperforming the LSTM baseline (ADE 3.55 m) by over 97% while maintaining comparable inference latency</li>
+        </ul>
+        <div class="project-footer">
+          <a href="https://github.com/satvik1903" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
+
+      <!-- KITTI VO and SLAM -->
+      <div class="project">
+        <div class="project-top">
+          <div>
+            <h3>Visual Odometry and SLAM on KITTI</h3>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">OpenCV</span>
+          <span class="tag">GTSAM</span>
+          <span class="tag green">SLAM</span>
+          <span class="tag">Python</span>
+        </div>
+        <p class="project-desc">
+          A progressive visual odometry and SLAM pipeline evaluated on KITTI sequence 00 — from monocular VO with ORB feature tracking, to stereo VO with PnP-based pose estimation, to full pose graph optimization with GTSAM loop closure.
+        </p>
+        <img src="SLAMOUTPUT.png" alt="SLAM trajectory output" class="project-img">
+        <ul>
+          <li>Built a monocular visual odometry pipeline using 5000 ORB features with KNN matching and Lowe's ratio test, estimating camera pose via Essential matrix decomposition across 4541 frames of KITTI sequence 00, achieving an Absolute Trajectory Error of 82.09 m RMSE</li>
+          <li>Developed a stereo VO system that replaces the Essential matrix approach with sparse left-right ORB matching for per-feature depth triangulation (Z = f_x·b/d) and solvePnPRansac for 3D-to-2D pose estimation, reducing ATE from 82 m to 40.6 m with RPE of 0.38 m</li>
+          <li>Implemented PnP inlier refinement by re-solving with solvePnP(useExtrinsicGuess=True) on RANSAC inliers, and guarded KNN matching with a length check to handle sparse descriptor scenes without crashing</li>
+          <li>Built a full stereo SLAM system by adding GTSAM pose graph optimization with keyframe selection and loop closure constraints on top of the stereo VO pipeline, reducing ATE from 40.6 m to 3.3 m — a 96% improvement over monocular VO and 92% over stereo VO alone</li>
+        </ul>
+        <div class="project-footer">
+          <a href="https://github.com/satvik1903/Monocular_visual_Odometry" target="_blank">View on GitHub →</a>
+        </div>
+      </div>
+
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════════════ CV TAB ═══════════════════ -->
-  <div id="cv" class="tab-panel">
+  <!-- ══════════ RESEARCH ══════════ -->
+  <section id="research" class="alt">
     <div class="container">
-      <section class="cv-section">
-        <div class="section-label">Curriculum Vitae</div>
-        <h2 class="section-title">Resume</h2>
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:60px 40px; text-align:center;">
-          <div style="width:64px; height:64px; margin:0 auto 24px; background:var(--accent-dim); border-radius:50%; display:flex; align-items:center; justify-content:center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <h3 style="font-family:'Space Mono',monospace; font-size:20px; margin-bottom:12px;">Satvik_Tajane_Resume.pdf</h3>
-          <p style="color:var(--text-secondary); font-size:15px; max-width:420px; margin:0 auto 28px; line-height:1.7;">Download my resume for a full overview of my education, technical skills, projects, and professional experience.</p>
-          <a href="Satvik_Tajane_rse.pdf" download style="display:inline-flex; align-items:center; gap:8px; padding:14px 32px; font-size:14px; font-weight:600; color:var(--bg-deep); background:var(--accent); text-decoration:none; border-radius:6px; transition:box-shadow 0.25s;">⤓ Download Resume</a>
-        </div>
-      </section>
-    </div>
-  </div>
+      <div class="section-label">Research</div>
+      <h2 class="section-heading">Institute for Experiential Robotics</h2>
 
-  <!-- ═══════════════════ REPOSITORY TAB ═══════════════════ -->
-  <div id="repository" class="tab-panel">
+      <div class="edu-item" style="border-bottom:none;">
+        <h3>River Herring Detection and Automated Counting</h3>
+        <div class="degree">Computer Vision Lab — Prof. Dipanjan Saha</div>
+        <div class="edu-meta">
+          <span>Northeastern University</span>
+          <span>In collaboration with MIT Sea Grant</span>
+        </div>
+        <p class="courses" style="margin-top:16px; font-size:15px; line-height:1.7;">
+          Deep learning based object detection for automated river herring counting in high fish passage environments.
+        </p>
+        <ul style="list-style:none; padding:0; margin-top:16px;">
+          <li style="color:var(--text-secondary); font-size:14px; padding:5px 0 5px 18px; position:relative; line-height:1.55;">
+            <span style="position:absolute; left:0; top:13px; width:6px; height:6px; border-radius:50; background:var(--accent); display:inline-block;"></span>
+            Training and evaluating YOLO models on the lab's herring dataset with tail weighted class balancing on Northeastern's Explorer HPC cluster
+          </li>
+          <li style="color:var(--text-secondary); font-size:14px; padding:5px 0 5px 18px; position:relative; line-height:1.55;">
+            <span style="position:absolute; left:0; top:13px; width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;"></span>
+            Developing a DETR based detection pipeline to compare Hungarian matching (no NMS) against the lab's YOLO baseline in crowded, overlapping fish passage scenes
+          </li>
+          <li style="color:var(--text-secondary); font-size:14px; padding:5px 0 5px 18px; position:relative; line-height:1.55;">
+            <span style="position:absolute; left:0; top:13px; width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;"></span>
+            Expanding the dataset by sourcing and labeling a new salmon class from external data to improve multi species detection coverage
+          </li>
+          <li style="color:var(--text-secondary); font-size:14px; padding:5px 0 5px 18px; position:relative; line-height:1.55;">
+            <span style="position:absolute; left:0; top:13px; width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;"></span>
+            Co-authoring a paper on this work for submission to the journal Estuaries and Coasts
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GITHUB ══════════ -->
+  <section id="github">
     <div class="container">
-      <section class="repo-section">
-        <div class="section-label">Source Code</div>
-        <h2 class="section-title">GitHub Repository</h2>
-
-        <div class="repo-card">
-          <div class="gh-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </div>
-          <h3>satvik1903</h3>
-          <p>All project source code, simulation environments, and configuration files are available on GitHub.</p>
-          <a href="https://github.com/satvik1903" target="_blank" class="repo-btn">Visit GitHub Profile →</a>
-
-          <div class="repo-list">
-            <div class="repo-item">
-              <h4>Ro-Brew-To</h4>
-              <p>Autonomous coffee-making robot simulation — UR3e + Robotiq 2F-85, ROS 2 Jazzy, Gazebo Harmonic</p>
-              <a href="https://github.com/satvik1903/Robrewto" target="_blank">View repo →</a>
-            </div>
-            <div class="repo-item">
-              <h4>DAPF Localization</h4>
-              <p>Degradation-Aware Particle Filter with multi-sensor fallback for robust robot localization</p>
-              <a href="https://github.com/satvik1903" target="_blank">View repo →</a>
-            </div>
-            <div class="repo-item">
-              <h4>CBF Navigation</h4>
-              <p>Control Barrier Functions for safe multi-robot navigation in warehouse environments</p>
-              <a href="https://github.com/satvik1903" target="_blank">View repo →</a>
-            </div>
-          </div>
+      <div class="section-label">Source Code</div>
+      <h2 class="section-heading">GitHub</h2>
+      <div class="repo-profile">
+        <a href="https://github.com/satvik1903" target="_blank">github.com/satvik1903 →</a>
+      </div>
+      <div class="repo-grid">
+        <div class="repo-item">
+          <h4>Ro-Brew-To</h4>
+          <p>Autonomous coffee making robot — UR3e + Robotiq 2F-85, ROS2 Jazzy, Gazebo Harmonic</p>
+          <a href="https://github.com/satvik1903/Robrewto" target="_blank">View repo →</a>
         </div>
-      </section>
+        <div class="repo-item">
+          <h4>DA-PF Localization</h4>
+          <p>Degradation-Aware Particle Filter with confidence scaled multi sensor fusion</p>
+          <a href="https://github.com/satvik1903/DAPF-with-camera-and-ultrasonic" target="_blank">View repo →</a>
+        </div>
+        <div class="repo-item">
+          <h4>Visual Odometry</h4>
+          <p>Monocular VO → Stereo VO → GTSAM SLAM on KITTI sequence 00</p>
+          <a href="https://github.com/satvik1903/Monocular_visual_Odometry" target="_blank">View repo →</a>
+        </div>
+        <div class="repo-item">
+          <h4>CBF Navigation</h4>
+          <p>Control Barrier Functions for safe multi robot warehouse navigation</p>
+          <a href="https://github.com/satvik1903" target="_blank">View repo →</a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Footer -->
+  <!-- ══════════ FOOTER ══════════ -->
   <footer>
-    <div class="container">© 2026 Satvik Tajane.</div>
+    <div class="container">
+      <div class="footer-links">
+        <a href="mailto:tajane.s@northeastern.edu">tajane.s@northeastern.edu</a>
+        <a href="mailto:satviktajne2003@gmail.com">satviktajne2003@gmail.com</a>
+        <a href="https://github.com/satvik1903" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/satvik-tajane19" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-copy">© 2026 Satvik Tajane.</div>
+    </div>
   </footer>
-
-  <!-- Tab switching -->
-  <script>
-    document.querySelectorAll('nav .nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        const tab = link.dataset.tab;
-
-        document.querySelectorAll('nav .nav-links a').forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById(tab).classList.add('active');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-  </script>
 
 </body>
 </html>
