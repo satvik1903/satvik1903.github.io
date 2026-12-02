@@ -525,15 +525,19 @@
           <span class="tag">HPC</span>
         </div>
         <p class="project-desc">
-          My first hackathon, where our team taught a pair of Seeed reBot robot arms a task from human demonstrations using a vision language action (VLA) policy. A teammate teleoperated the arms to record demonstrations, and I handled the data and model training.
+          My first hackathon, where our team taught a pair of Seeed reBot robot arms a task from human demonstrations using a vision language action (VLA) policy. A teammate teleoperated the arms to record demonstrations, and I handled the data and model training. Background work on this project is still in progress.
         </p>
         <video controls preload="metadata">
-          <source src="Revolute1.mov" type="video/mp4">
+          <source src="revhackvideo.mov" type="video/mp4">
         </video>
         <ul>
           <li>Processed and validated teleoperated demonstration data from real Seeed reBot B601-RS arms, including camera video and robot joint trajectories</li>
           <li>Trained a SmolVLA policy on the processed dataset using Northeastern's GPU HPC cluster</li>
+          <li>RL policy training is currently in progress</li>
         </ul>
+        <p class="project-desc" style="margin-top:16px; font-size:14px; font-style:italic;">
+          The robot motion in the video above replays waypoints taken from the data collection feedback, not the output of a trained policy.
+        </p>
       </div>
 
       <!-- RoBrewto -->
